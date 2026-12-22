@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="社群連結、Email 與聯絡表單。">
+  <title>聯絡我｜【姓名】</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@500;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至主要內容</a>
+
+  <header class="site-header">
+    <nav class="navbar container" aria-label="主選單">
+      <a class="navbar__logo" href="index.html">【姓名】</a>
+      <button class="navbar__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="開啟選單">
+        <span class="navbar__bar"></span>
+        <span class="navbar__bar"></span>
+        <span class="navbar__bar"></span>
+      </button>
+      <ul id="nav-menu" class="navbar__menu">
+          <li><a href="index.html">首頁</a></li>
+          <li><a href="about.html">經歷與專長</a></li>
+          <li><a href="portfolio.html">作品展示</a></li>
+          <li><a href="contact.html" aria-current="page">聯絡我</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="container page-intro">
+      <h1>聯絡我</h1>
+      <p class="section-lead">有任何問題或合作想法，歡迎透過社群、Email 或下方表單聯絡我。</p>
+    </section>
+
+    <section class="section container contact" aria-labelledby="contact-title">
+      <h2 id="contact-title" class="visually-hidden">聯絡方式</h2>
+      <div class="contact-info">
+        <h3>社群與信箱</h3>
+        <ul class="social-list">
+          <li><a href="https://www.instagram.com/" target="_blank" rel="noopener"><img src="img/icon-instagram.svg" alt="" width="24" height="24">Instagram</a></li>
+          <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener"><img src="img/icon-linkedin.svg" alt="" width="24" height="24">LinkedIn</a></li>
+        </ul>
+        <p><a class="mail-link" href="mailto:name@example.com"><img src="img/icon-mail.svg" alt="" width="24" height="24">name@example.com</a></p>
+      </div>
+
+      <form class="contact-form" action="#" method="post" novalidate>
+        <div class="field">
+          <label for="name">姓名 <span class="required">*</span></label>
+          <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error">
+          <p id="name-error" class="field-error" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="email">Email <span class="required">*</span></label>
+          <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error">
+          <p id="email-error" class="field-error" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="subject">主旨</label>
+          <select id="subject" name="subject">
+            <option value="course">課程相關</option>
+            <option value="collab">合作邀約</option>
+            <option value="other">其他</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="message">訊息 <span class="required">*</span>（至少 10 個字）</label>
+          <textarea id="message" name="message" required aria-describedby="message-error"></textarea>
+          <p id="message-error" class="field-error" aria-live="polite"></p>
+        </div>
+        <button class="btn btn--primary" type="submit">送出</button>
+        <p class="form-success" role="status" hidden>✓ 訊息已送出（示意，不會真的寄出）。</p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 【姓名】</p>
+      <ul class="social-list">
+        <li><a href="https://www.instagram.com/" target="_blank" rel="noopener"><img src="img/icon-instagram.svg" alt="Instagram" width="24" height="24"></a></li>
+        <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener"><img src="img/icon-linkedin.svg" alt="LinkedIn" width="24" height="24"></a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="求學經歷、技能與自傳。">
+  <title>經歷與專長｜【姓名】</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@500;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至主要內容</a>
+
+  <header class="site-header">
+    <nav class="navbar container" aria-label="主選單">
+      <a class="navbar__logo" href="index.html">【姓名】</a>
+      <button class="navbar__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="開啟選單">
+        <span class="navbar__bar"></span>
+        <span class="navbar__bar"></span>
+        <span class="navbar__bar"></span>
+      </button>
+      <ul id="nav-menu" class="navbar__menu">
+          <li><a href="index.html">首頁</a></li>
+          <li><a href="about.html" aria-current="page">經歷與專長</a></li>
+          <li><a href="portfolio.html">作品展示</a></li>
+          <li><a href="contact.html">聯絡我</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="container page-intro page-intro--about">
+      <div>
+        <h1>經歷與專長</h1>
+        <p class="section-lead">從求學經歷、使用的工具，到我想走的創作方向。</p>
+      </div>
+      <figure class="portrait">
+        <img src="img/about-portrait.webp" alt="個人照（佔位圖）" width="800" height="800">
+      </figure>
+    </section>
+
+    <section class="section container education reveal" aria-labelledby="edu-title">
+      <h2 id="edu-title">求學經歷</h2>
+      <ol class="timeline">
+        <li class="timeline__item">
+          <time datetime="2023-09">2023.09</time> – 至今
+          <h3>【待補：大學名稱】</h3>
+          <p>【待補：科系】</p>
+        </li>
+        <li class="timeline__item">
+          <time datetime="2020-09">2020.09</time> – <time datetime="2023-06">2023.06</time>
+          <h3>【待補：高中名稱】</h3>
+          <p>【待補：科別】</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section container skills reveal" aria-labelledby="skills-title">
+      <h2 id="skills-title">技能</h2>
+      <div class="skill-groups">
+        <article class="skill-group">
+          <h3>3D</h3>
+          <ul class="badge-list">
+            <li class="badge">Blender</li>
+            <li class="badge">Maya</li>
+            <li class="badge">ZBrush</li>
+          </ul>
+        </article>
+        <article class="skill-group">
+          <h3>動態影像</h3>
+          <ul class="badge-list">
+            <li class="badge">After Effects</li>
+          </ul>
+        </article>
+        <article class="skill-group">
+          <h3>網頁</h3>
+          <ul class="badge-list">
+            <li class="badge">HTML5</li>
+            <li class="badge">CSS3</li>
+            <li class="badge">JavaScript</li>
+          </ul>
+        </article>
+        <article class="skill-group">
+          <h3>其他</h3>
+          <ul class="badge-list">
+            <li class="badge">【待補】</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section container bio reveal" aria-labelledby="bio-title">
+      <h2 id="bio-title">自傳</h2>
+      <p>【待補：背景。300～500 字自傳的第一段，介紹成長背景與接觸創作的契機。】</p>
+      <p>【待補：創作方向。說明目前專注的領域，例如 3D 建模與手繪插畫的結合。】</p>
+      <p>【待補：未來目標。畢業後想投入的產業或職位。】</p>
+      <a class="btn btn--primary" href="portfolio.html">看我的作品</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 【姓名】</p>
+      <ul class="social-list">
+        <li><a href="https://www.instagram.com/" target="_blank" rel="noopener"><img src="img/icon-instagram.svg" alt="Instagram" width="24" height="24"></a></li>
+        <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener"><img src="img/icon-linkedin.svg" alt="LinkedIn" width="24" height="24"></a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

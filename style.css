@@ -1,0 +1,793 @@
+/* =========================================================
+   Portfolio 2026 — 全站唯一外部樣式表
+   章節順序依 implementation_plan.md 2.4
+   ========================================================= */
+
+/* 1. :root 變數 ------------------------------------------- */
+:root {
+  /* 核心色票 */
+  --color-bg:      #F5F1EA;  /* 米白背景 */
+  --color-text:    #2B2B2B;  /* 主要文字 */
+  --color-accent:  #B23A2A;  /* 磚紅強調色 */
+
+  /* 輔助色 */
+  --color-surface: #FFFFFF;  /* 卡片底色 */
+  --color-muted:   #6B6460;  /* 次要文字 */
+  --color-border:  #E2DCD2;  /* 分隔線、邊框 */
+  --color-accent-hover: #8E2E21;
+  --color-error:   #B23A2A;
+  --color-success: #2F4F3E;
+
+  /* 字體 */
+  --font-heading: "Noto Serif TC", "PMingLiU", serif;
+  --font-body:    "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+
+  /* 尺寸（手機為預設值，斷點內覆寫） */
+  --container-max: 1200px;
+  --gutter:        20px;
+  --section-space: 64px;
+  --grid-gap:      16px;
+  --header-height: 64px;
+  --radius:        4px;
+
+  /* 動態 */
+  --transition: 0.3s ease;
+  --shadow:       0 2px 8px rgba(43, 43, 43, 0.06);
+  --shadow-hover: 0 8px 24px rgba(43, 43, 43, 0.12);
+}
+
+/* 2. Reset 與基礎樣式 ------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-height);
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+body.nav-open {
+  overflow: hidden;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: var(--color-border);
+  text-underline-offset: 4px;
+  transition: color var(--transition), text-decoration-color var(--transition);
+}
+
+a:hover {
+  color: var(--color-accent);
+  text-decoration-color: currentColor;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 0.6em;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+}
+
+h1 { font-size: clamp(2rem, 6vw, 3.25rem); }
+h2 { font-size: clamp(1.5rem, 4vw, 2rem); }
+h3 { font-size: 1.15rem; }
+
+p {
+  margin: 0 0 1em;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 3. 共用元件 --------------------------------------------- */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: var(--section-space);
+}
+
+.section + .section {
+  border-top: 1px solid var(--color-border);
+}
+
+.section-lead {
+  max-width: 40em;
+  color: var(--color-muted);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 200;
+  padding: 8px 16px;
+  background: var(--color-text);
+  color: var(--color-surface);
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 12px;
+  color: var(--color-surface);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 28px;
+  border: 1px solid var(--color-text);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.btn:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.btn--primary {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-surface);
+}
+
+.btn--primary:hover {
+  border-color: var(--color-accent-hover);
+  background: var(--color-accent-hover);
+  color: var(--color-surface);
+}
+
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.tag-list,
+.badge-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag,
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  color: var(--color-muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+}
+
+.tag--wip {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.badge {
+  padding: 6px 14px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 0.9rem;
+}
+
+.page-intro {
+  padding-block: var(--section-space) 0;
+}
+
+/* 4. Header 與 Navbar ------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid var(--color-border);
+  background-color: var(--color-bg);
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-height);
+}
+
+.navbar__logo {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+}
+
+.navbar__toggle {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.navbar__bar {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: var(--color-text);
+  transition: transform var(--transition), opacity var(--transition);
+}
+
+.navbar__toggle[aria-expanded="true"] .navbar__bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.navbar__toggle[aria-expanded="true"] .navbar__bar:nth-child(2) {
+  opacity: 0;
+}
+
+.navbar__toggle[aria-expanded="true"] .navbar__bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* 手機：選單預設隱藏，.is-open 時從 Header 下方展開 */
+.navbar__menu {
+  display: none;
+  position: fixed;
+  top: var(--header-height);
+  right: 0;
+  bottom: 0;
+  left: 0;
+  flex-direction: column;
+  padding: 24px var(--gutter);
+  background-color: var(--color-bg);
+}
+
+.navbar__menu.is-open {
+  display: flex;
+}
+
+.navbar__menu a {
+  display: block;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 1.1rem;
+  text-decoration: none;
+}
+
+.navbar__menu a[aria-current="page"] {
+  color: var(--color-accent);
+}
+
+/* 5. Footer ----------------------------------------------- */
+.site-footer {
+  border-top: 1px solid var(--color-border);
+  padding-block: 32px;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.site-footer .container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.social-list {
+  display: flex;
+  gap: 16px;
+}
+
+.social-list a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+
+.social-list img {
+  width: 24px;
+  height: 24px;
+}
+
+/* 6. 首頁 ------------------------------------------------- */
+.hero {
+  display: grid;
+  gap: 32px;
+  align-items: center;
+}
+
+.hero__eyebrow {
+  margin-bottom: 8px;
+  color: var(--color-accent);
+  font-size: 0.9rem;
+  letter-spacing: 0.15em;
+}
+
+.hero__intro {
+  max-width: 32em;
+  color: var(--color-muted);
+}
+
+.hero .btn-group {
+  margin-top: 28px;
+}
+
+.hero__media {
+  margin: 0;
+}
+
+.hero__media img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  max-height: 70vh;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+.featured-grid,
+.work-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--grid-gap);
+}
+
+.skills-preview .badge-list {
+  margin-bottom: 28px;
+}
+
+/* 作品卡片（首頁與作品頁共用） */
+.work-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.work-card:hover {
+  transform: scale(1.02);
+  box-shadow: var(--shadow-hover);
+}
+
+.work-card[hidden] {
+  display: none;
+}
+
+.work-card__media img,
+.work-card__media video {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background-color: var(--color-border);
+}
+
+.work-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+}
+
+.work-card__title {
+  margin: 0;
+}
+
+.work-card__title a {
+  text-decoration: none;
+}
+
+/* 卡片整張可點：標題連結延伸覆蓋 */
+.work-card--link {
+  position: relative;
+}
+
+.work-card--link .work-card__title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.work-card__desc {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+/* 7. 經歷頁 ----------------------------------------------- */
+.page-intro--about {
+  display: grid;
+  gap: 32px;
+  align-items: center;
+}
+
+.portrait {
+  margin: 0;
+  max-width: 320px;
+}
+
+.portrait img {
+  border-radius: 50%;
+}
+
+.timeline {
+  border-left: 2px solid var(--color-border);
+  padding-left: 24px;
+}
+
+.timeline__item {
+  position: relative;
+  padding-bottom: 32px;
+}
+
+.timeline__item:last-child {
+  padding-bottom: 0;
+}
+
+.timeline__item::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: -31px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+}
+
+.timeline__item time {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.timeline__item h3 {
+  margin: 4px 0;
+}
+
+.timeline__item p {
+  margin: 0;
+}
+
+.skill-groups {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--grid-gap);
+}
+
+.skill-group {
+  padding: 24px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+}
+
+.bio p {
+  max-width: 40em;
+}
+
+.bio .btn {
+  margin-top: 16px;
+}
+
+/* 8. 作品頁 ----------------------------------------------- */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.filter-btn {
+  padding: 8px 18px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.filter-btn:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.filter-btn[aria-pressed="true"] {
+  border-color: var(--color-text);
+  background-color: var(--color-text);
+  color: var(--color-surface);
+}
+
+.works-count {
+  margin-bottom: 24px;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+/* 多張圖片作品：CSS scroll-snap 橫向滑動，不需 JS */
+.gallery {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+}
+
+.gallery img {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+}
+
+.gallery-hint {
+  color: var(--color-muted);
+  font-size: 0.8rem;
+}
+
+/* 9. 聯絡頁 ----------------------------------------------- */
+.contact {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 48px;
+}
+
+.contact-info .social-list {
+  flex-direction: column;
+  margin-bottom: 16px;
+}
+
+.contact-info .mail-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.contact-info .mail-link img {
+  width: 24px;
+  height: 24px;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 28px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
+  font-weight: 500;
+}
+
+.field .required {
+  color: var(--color-accent);
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.field textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.field [aria-invalid="true"] {
+  border-color: var(--color-error);
+}
+
+.field-error {
+  min-height: 1.2em;
+  margin: 0;
+  color: var(--color-error);
+  font-size: 0.85rem;
+}
+
+.form-success {
+  margin: 0;
+  padding: 12px 16px;
+  border-left: 4px solid var(--color-success);
+  background-color: var(--color-bg);
+  color: var(--color-success);
+}
+
+.contact-form .btn {
+  align-self: flex-start;
+}
+
+/* 10. 動態：捲動淡入 -------------------------------------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* 11. 平板 ≥ 768px ---------------------------------------- */
+@media (min-width: 768px) {
+  :root {
+    --gutter: 32px;
+    --section-space: 96px;
+    --grid-gap: 24px;
+  }
+
+  .navbar__toggle {
+    display: none;
+  }
+
+  .navbar__menu,
+  .navbar__menu.is-open {
+    display: flex;
+    position: static;
+    flex-direction: row;
+    gap: 32px;
+    padding: 0;
+    background: transparent;
+  }
+
+  .navbar__menu a {
+    padding: 4px 0;
+    border-bottom: 2px solid transparent;
+    font-size: 0.95rem;
+  }
+
+  .navbar__menu a:hover,
+  .navbar__menu a[aria-current="page"] {
+    border-bottom-color: var(--color-accent);
+  }
+
+  body.nav-open {
+    overflow: auto;
+  }
+
+  .site-footer .container {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .work-grid,
+  .skill-groups {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .featured-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .page-intro--about {
+    grid-template-columns: 2fr 1fr;
+  }
+}
+
+/* 12. 桌機 ≥ 1024px --------------------------------------- */
+@media (min-width: 1024px) {
+  :root {
+    --section-space: 120px;
+    --grid-gap: 32px;
+  }
+
+  .hero {
+    grid-template-columns: 1.1fr 1fr;
+    gap: 64px;
+  }
+
+  .work-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .skill-groups {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .contact {
+    grid-template-columns: 1fr 1.6fr;
+    gap: 64px;
+  }
+}
+
+/* 13. 減少動態 -------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition: 0s;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .work-card:hover {
+    transform: none;
+  }
+}
