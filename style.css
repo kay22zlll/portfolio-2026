@@ -533,6 +533,29 @@ ol {
   background-color: var(--color-surface);
 }
 
+.ability-title {
+  margin-top: 48px;
+}
+
+.ability-list {
+  display: grid;
+  gap: 12px;
+  max-width: 48em;
+}
+
+.ability-list li {
+  position: relative;
+  padding-left: 28px;
+}
+
+.ability-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
 .bio p {
   max-width: 40em;
 }
