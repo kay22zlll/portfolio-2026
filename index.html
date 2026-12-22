@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="個人作品集網站：3D 建模、動畫與插畫作品。">
+  <title>首頁｜【姓名】</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@500;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至主要內容</a>
+
+  <header class="site-header">
+    <nav class="navbar container" aria-label="主選單">
+      <a class="navbar__logo" href="index.html">【姓名】</a>
+      <button class="navbar__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="開啟選單">
+        <span class="navbar__bar"></span>
+        <span class="navbar__bar"></span>
+        <span class="navbar__bar"></span>
+      </button>
+      <ul id="nav-menu" class="navbar__menu">
+          <li><a href="index.html" aria-current="page">首頁</a></li>
+          <li><a href="about.html">經歷與專長</a></li>
+          <li><a href="portfolio.html">作品展示</a></li>
+          <li><a href="contact.html">聯絡我</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="section container hero" aria-labelledby="hero-title">
+      <div class="hero__text">
+        <p class="hero__eyebrow">3D 建模・動畫・插畫創作者</p>
+        <h1 id="hero-title">【姓名】</h1>
+        <p class="hero__intro">【待補：2～3 行自我介紹。例如：我是資訊傳播學系學生，專注於 3D 建模與手繪插畫，喜歡把靜態的畫面做成會動的故事。】</p>
+        <div class="btn-group">
+          <a class="btn btn--primary" href="portfolio.html">看作品</a>
+          <a class="btn" href="contact.html">聯絡我</a>
+        </div>
+      </div>
+      <figure class="hero__media">
+        <img src="img/hero-main.webp" alt="首頁主視覺（佔位圖，之後換成畢業專案代表插圖）" width="1200" height="1500">
+      </figure>
+    </section>
+
+    <section class="section container featured reveal" aria-labelledby="featured-title">
+      <h2 id="featured-title">精選作品：畢業專案</h2>
+      <p class="section-lead">畢業專案包含網站、插畫與動畫三個部分，目前仍在製作中。</p>
+      <div class="featured-grid">
+        <article class="work-card work-card--link">
+          <div class="work-card__media">
+            <img src="img/grad-web-cover.webp" alt="畢業專案網站首頁截圖" width="800" height="600" loading="lazy">
+          </div>
+          <div class="work-card__body">
+            <h3 class="work-card__title"><a href="portfolio.html?filter=grad">網站 UI/UX</a></h3>
+            <ul class="tag-list">
+              <li class="tag tag--wip">In Progress</li>
+              <li class="tag">HTML5・CSS3・JavaScript</li>
+            </ul>
+          </div>
+        </article>
+        <article class="work-card work-card--link">
+          <div class="work-card__media">
+            <img src="img/grad-illust-01.webp" alt="畢業專案插畫系列代表圖" width="800" height="600" loading="lazy">
+          </div>
+          <div class="work-card__body">
+            <h3 class="work-card__title"><a href="portfolio.html?filter=grad">插畫系列</a></h3>
+            <ul class="tag-list">
+              <li class="tag tag--wip">In Progress</li>
+              <li class="tag">插畫</li>
+            </ul>
+          </div>
+        </article>
+        <article class="work-card work-card--link">
+          <div class="work-card__media">
+            <img src="img/grad-illust-02.webp" alt="畢業專案動畫代表畫面" width="800" height="600" loading="lazy">
+          </div>
+          <div class="work-card__body">
+            <h3 class="work-card__title"><a href="portfolio.html?filter=grad">動畫</a></h3>
+            <ul class="tag-list">
+              <li class="tag tag--wip">In Progress</li>
+              <li class="tag">After Effects</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section container skills-preview reveal" aria-labelledby="skills-title">
+      <h2 id="skills-title">使用工具</h2>
+      <ul class="badge-list">
+        <li class="badge">Blender</li>
+        <li class="badge">Maya</li>
+        <li class="badge">ZBrush</li>
+        <li class="badge">After Effects</li>
+      </ul>
+      <a class="btn" href="about.html">了解更多</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 【姓名】</p>
+      <ul class="social-list">
+        <li><a href="https://www.instagram.com/" target="_blank" rel="noopener"><img src="img/icon-instagram.svg" alt="Instagram" width="24" height="24"></a></li>
+        <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener"><img src="img/icon-linkedin.svg" alt="LinkedIn" width="24" height="24"></a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

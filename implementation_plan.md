@@ -4,11 +4,9 @@
 |---|---|
 | 依據文件 | `PRD.md` v1.0 |
 | 計畫日期 | 2026-12-07 |
-| 狀態 | **規劃中：尚未建立任何 HTML／CSS／JS 檔案** |
+| 狀態 | **Phase 2 生成完成（2026-12-22）**：4 頁、`style.css`、`script.js` 已建立，素材為佔位圖 |
 
-> ⚠️ **開工前必讀：本次指示和 PRD 有衝突**
-> 本次指示的檔名清單是 `index.html`、`team.html`、`services.html`、`contact.html`，但 PRD 與最初需求寫的是 `about.html`（經歷與專長）和 `portfolio.html`（作品展示）。`team`（團隊）和 `services`（服務項目）也不符合個人作品集的內容。
-> **本計畫暫時沿用 PRD 的檔名**，資料夾結構則改成本次指示的扁平結構（`style.css`、`script.js`、`img/` 都放在根目錄）。請在第 6 節第 Q1 題確認。
+> ✅ **Q1～Q3 已決議（2026-12-22）**：檔名沿用 PRD 的 `about.html`、`portfolio.html`；影片放 `img/video/`；扁平資料夾結構已回寫 PRD 5.3、5.4（PRD v1.1）。
 
 ---
 
@@ -22,7 +20,8 @@ portfolio-2026/
 ├── contact.html        # 聯絡我：社群連結、Email 表單
 ├── style.css           # 全站唯一的外部樣式表
 ├── script.js           # 全站唯一的外部原生 JS
-├── img/                # 所有圖片（影片的存放位置見 Q2）
+├── img/                # 所有圖片與圖示
+│   └── video/          # mp4（Q2 決議）
 ├── PRD.md              # 企劃規格（已存在）
 └── implementation_plan.md
 ```
@@ -33,13 +32,13 @@ portfolio-2026/
 - ✅ 唯一的外部資源是 Google Fonts 的 `<link>`。
 - ✅ 4 頁都用相對路徑引用 `style.css` 和 `script.js`，開頭不加 `/`。
 
-### 1.2 與 PRD 的差異（Q1 確認後要同步回寫 PRD 5.3、5.4）
+### 1.2 與 PRD v1.0 的差異（已回寫 PRD 5.3、5.4）
 
 | 項目 | PRD 原規格 | 本計畫 |
 |---|---|---|
 | CSS 位置 | `css/style.css` | `style.css` |
 | JS 位置 | `js/script.js` | `script.js` |
-| 素材資料夾 | `assets/images/`、`assets/videos/` | `img/` |
+| 素材資料夾 | `assets/images/`、`assets/videos/` | `img/`、`img/video/` |
 
 ---
 
@@ -349,20 +348,20 @@ document.addEventListener('DOMContentLoaded', 依序呼叫以上函式)
 
 ## 6. 待確認問題
 
-開工前請回答 **Q1～Q3**，其餘問題可以在施工中再補。
+Q1～Q3 已決議，Q4～Q8 在換上正式素材時再確認。
 
-### 🔴 開工前必須確認
+### ✅ 已決議
 
-**Q1. 頁面檔名要用哪一組？**
+**Q1. 頁面檔名要用哪一組？** → **(A)**
 - (A) PRD 的 `about.html`、`portfolio.html`（本計畫目前採用）
 - (B) 本次指示的 `team.html`、`services.html`。如果是老師的作業規定必須用這組檔名，請說明 `team` 和 `services` 要對應「經歷與專長」和「作品展示」，還是有其他內容要求。
 
-**Q2. 影片 mp4 要放在哪裡？** 本次指示只允許 `img/` 一個素材資料夾。
+**Q2. 影片 mp4 要放在哪裡？** → **(C) `img/video/`**。本次指示只允許 `img/` 一個素材資料夾。
 - (A) mp4 也放進 `img/`（最符合「僅限」的規定，但資料夾名稱和內容不一致）
 - (B) 新增 `video/` 資料夾（較清楚，但多出一個目錄，要確認作業規範是否允許）
 - (C) `img/` 底下分子資料夾，例如 `img/video/`
 
-**Q3. 資料夾結構要回寫 PRD 嗎？** 本計畫把 `css/`、`js/`、`assets/` 改成根目錄的 `style.css`、`script.js` 和 `img/`。確認後，我會同步修改 PRD 5.3、5.4，讓兩份文件一致。
+**Q3. 資料夾結構要回寫 PRD 嗎？** → **是，已回寫（PRD v1.1）**。本計畫把 `css/`、`js/`、`assets/` 改成根目錄的 `style.css`、`script.js` 和 `img/`。確認後，我會同步修改 PRD 5.3、5.4，讓兩份文件一致。
 
 ### 🟡 施工中確認即可
 

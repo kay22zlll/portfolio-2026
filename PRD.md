@@ -2,7 +2,7 @@
 
 | 項目 | 內容 |
 |---|---|
-| 文件版本 | v1.0 |
+| 文件版本 | v1.1（2026-12-22 更新資料夾結構） |
 | 建立日期 | 2026-12-07 |
 | 交付期限 | **2026-12-29**（部署至 GitHub Pages 並繳交網址） |
 | 專案性質 | 網頁設計課程作業 |
@@ -195,19 +195,18 @@ index.html（首頁）
 
 ### 5.3 資料夾結構
 
+> v1.1（2026-12-22）：依 implementation_plan Q1～Q3 決議，改為扁平結構。
+
 ```
 portfolio-2026/
 ├── index.html
 ├── about.html
 ├── portfolio.html
 ├── contact.html
-├── css/
-│   └── style.css
-├── js/
-│   └── script.js
-└── assets/
-    ├── images/        # 作品圖片、截圖、影片封面（poster）
-    └── videos/        # mp4
+├── style.css          # 全站唯一外部樣式表
+├── script.js          # 全站唯一外部原生 JS
+└── img/               # 作品圖片、截圖、影片封面（poster）、圖示
+    └── video/         # mp4
 ```
 
 ### 5.4 路徑規範
@@ -222,9 +221,10 @@ portfolio-2026/
 <a href="contact.html">聯絡我</a>
 
 <!-- 資源連結 -->
-<link rel="stylesheet" href="css/style.css">
-<script src="js/script.js" defer></script>
-<img src="assets/images/xxx.webp" alt="...">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+<img src="img/xxx.webp" alt="...">
+<source src="img/video/xxx.mp4" type="video/mp4">
 ```
 
 - ⛔ **禁止開頭加 `/`**（例如 `/about.html`）。GitHub Pages 的專案網址是 `https://帳號.github.io/portfolio-2026/`，絕對路徑會指到錯誤位置而失效。
