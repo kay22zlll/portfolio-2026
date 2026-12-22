@@ -318,8 +318,8 @@ document.addEventListener('DOMContentLoaded', 依序呼叫以上函式)
 
 | # | 檔名 | 內容描述 | 卡片顯示比例 | 備註 |
 |---|---|---|---|---|
-| 1 | `grad-illust-01.webp` ～ `grad-illust-22.webp` | 畢業專案 22 張插圖；有影片的當作封面（poster），未完成的當作卡片主圖 | 4:3 | 22 張 |
-| 2 | `grad-anim-01.mp4` ～ `grad-anim-NN.mp4` | 已完成的插畫動畫，編號對應上面的插圖 | 4:3 | 數量依完成進度 |
+| 1 | `grad-illust-00.webp` ～ `grad-illust-21.webp` | 畢業專案 22 張大阿爾克那插圖，編號對應牌號（00 愚者～21 世界，例：`grad-illust-06.webp` 戀人）；有影片的當作封面（poster），未完成的當作卡片主圖 | 4:3 | 22 張 |
+| 2 | `grad-anim-00.mp4` ～ `grad-anim-21.mp4` | 已完成的插畫動畫，編號對應上面的插圖 | 4:3 | 數量依完成進度 |
 | 3 | `grad-web-01.webp` ～ `grad-web-NN.webp` | 畢業專案網站畫面截圖（首頁、內頁、手機版） | 16:10 | 卡片內橫向滑動 |
 | 4 | `grad-web-cover.webp` | 首頁精選卡「網站 UI/UX」封面，取最好看的一張截圖 | 4:3 | index |
 | 5 | `blender-card-01.webp` | Blender 卡牌 mockup 算圖 | 4:3 | 同時作為影片封面 |
