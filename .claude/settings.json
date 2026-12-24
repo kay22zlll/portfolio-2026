@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": ["Skill(ship)", "Skill(ship *)", "Bash(node .claude/check-site.mjs *)"]
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PROJECT_DIR}/.claude/check-site.mjs", "--hook"],
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}
