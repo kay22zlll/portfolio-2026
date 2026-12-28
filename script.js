@@ -3,6 +3,9 @@
    4 頁共用：每個功能先確認頁面上有對應元素才執行，避免報錯
    ========================================================= */
 
+// 有 JS 才把進場動畫的元素先藏起來；沒有 JS 時內容照常顯示
+document.documentElement.classList.add("js");
+
 /* 1. 手機版漢堡選單（全站） */
 function initNavbar() {
   const toggle = document.querySelector(".navbar__toggle");
@@ -12,7 +15,7 @@ function initNavbar() {
   const setOpen = (open) => {
     menu.classList.toggle("is-open", open);
     toggle.setAttribute("aria-expanded", String(open));
-    toggle.setAttribute("aria-label", open ? "關閉選單" : "開啟選單");
+    toggle.textContent = open ? "關閉" : "選單";
     document.body.classList.toggle("nav-open", open);
   };
 
@@ -61,12 +64,30 @@ function initReveal() {
   items.forEach((item) => observer.observe(item));
 }
 
-/* 3. 作品分類篩選 + ?filter= 參數（portfolio.html） */
+/* 3. 作品分類篩選 + ?filter= 參數 + 樓梯排列（portfolio.html） */
 function initFilter() {
   const buttons = document.querySelectorAll(".filter-btn");
   const cards = document.querySelectorAll(".work-grid .work-card");
   const count = document.querySelector(".works-count");
   if (buttons.length === 0 || cards.length === 0) return;
+
+  // 樓梯排列：依「看得見的」作品重新算位置，篩選後才不會亂掉。
+  // 桌機 3 欄（0、1、2 階），平板 2 欄（0、1 階），手機單欄左右錯開（奇數件靠右）
+  const tablet = window.matchMedia("(min-width: 768px)");
+  const desktop = window.matchMedia("(min-width: 1024px)");
+  const layoutSteps = () => {
+    const columns = desktop.matches ? 3 : 2;
+    let index = 0;
+    cards.forEach((card) => {
+      card.classList.remove("is-step-1", "is-step-2");
+      if (card.hidden) return;
+      const step = index % columns;
+      if (step > 0) card.classList.add(`is-step-${step}`);
+      index += 1;
+    });
+  };
+  tablet.addEventListener("change", layoutSteps);
+  desktop.addEventListener("change", layoutSteps);
 
   const applyFilter = (category) => {
     let visible = 0;
@@ -82,6 +103,7 @@ function initFilter() {
     });
 
     if (count) count.textContent = `共 ${visible} 件`;
+    layoutSteps();
   };
 
   buttons.forEach((btn) => {

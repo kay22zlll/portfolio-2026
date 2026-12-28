@@ -8,7 +8,7 @@
   <link rel="icon" href="img/favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Chiron+Hei+HK:wght@300;400;500&display=swap">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
@@ -16,13 +16,9 @@
   <a class="skip-link" href="#main">跳至主要內容</a>
 
   <header class="site-header">
-    <nav class="navbar container" aria-label="主選單">
+    <nav class="navbar wrap" aria-label="主選單">
       <a class="navbar__logo" href="index.html">張芝翎</a>
-      <button class="navbar__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="開啟選單">
-        <span class="navbar__bar"></span>
-        <span class="navbar__bar"></span>
-        <span class="navbar__bar"></span>
-      </button>
+      <button class="navbar__toggle" type="button" aria-expanded="false" aria-controls="nav-menu">選單</button>
       <ul id="nav-menu" class="navbar__menu">
           <li><a href="index.html">首頁</a></li>
           <li><a href="about.html">經歷與專長</a></li>
@@ -33,414 +29,235 @@
   </header>
 
   <main id="main">
-    <section class="container page-intro">
-      <h1>作品展示</h1>
-      <p class="section-lead">點選分類按鈕篩選作品。影片捲動到畫面中會自動靜音播放。標示「草稿」的塔羅插畫仍在繪製中，排在最後。</p>
-    </section>
-
-    <section class="section container works" aria-labelledby="works-title">
-      <h2 id="works-title" class="visually-hidden">作品列表</h2>
-      <div class="filter-bar" role="group" aria-label="作品分類篩選">
-        <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">全部</button>
-        <button class="filter-btn" type="button" data-filter="grad" aria-pressed="false">畢業專案</button>
-        <button class="filter-btn" type="button" data-filter="blender" aria-pressed="false">Blender</button>
-        <button class="filter-btn" type="button" data-filter="maya" aria-pressed="false">Maya</button>
-        <button class="filter-btn" type="button" data-filter="zbrush" aria-pressed="false">ZBrush</button>
-        <button class="filter-btn" type="button" data-filter="ae" aria-pressed="false">After Effects</button>
-      </div>
-      <p class="works-count" aria-live="polite">共 28 件</p>
-      <div class="work-grid">
+    <section class="wrap page-top" aria-labelledby="works-title">
+      <div class="grid">
+        <h1 id="works-title" class="display h1 vt page-vt works__head">作品展示</h1>
+        <div class="works__body">
+          <p class="small soft works__note">點選分類篩選作品。影片捲動到畫面中會自動靜音播放；標示「草稿」的塔羅插畫仍在繪製中，排在最後。</p>
+          <div class="filter-bar" role="group" aria-label="作品分類篩選">
+          <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">全部</button>
+          <button class="filter-btn" type="button" data-filter="grad" aria-pressed="false">畢業專案</button>
+          <button class="filter-btn" type="button" data-filter="blender" aria-pressed="false">Blender</button>
+          <button class="filter-btn" type="button" data-filter="maya" aria-pressed="false">Maya</button>
+          <button class="filter-btn" type="button" data-filter="zbrush" aria-pressed="false">ZBrush</button>
+          <button class="filter-btn" type="button" data-filter="ae" aria-pressed="false">After Effects</button>
+          </div>
+          <p class="works-count small soft" aria-live="polite">共 28 件</p>
+          <div class="work-grid">
         <article class="work-card" data-category="grad">
-          <div class="work-card__media">
-            <img class="is-tall" src="img/grad-illust-00.webp" alt="塔羅牌「愚者」角色插畫" width="800" height="1372">
+          <div class="work-card__media media media--tall">
+            <img src="img/grad-illust-00.webp" alt="塔羅牌「愚者」角色插畫" width="800" height="1372">
           </div>
-          <div class="work-card__body">
-            <h3 class="work-card__title">0 愚者</h3>
-            <ul class="tag-list">
-              <li class="tag">畢業專案</li>
-              <li class="tag">插畫</li>
-            </ul>
-            <p class="work-card__desc">《Lustrous Arcana》大阿爾克那角色插畫。</p>
-          </div>
+          <h2 class="work-card__title display">愚者</h2>
+          <p class="work-card__meta small soft"><span>0</span><span>畢業專案</span><span>插畫</span></p>
         </article>
         <article class="work-card" data-category="grad">
-          <div class="work-card__media">
-            <img class="is-tall" src="img/grad-illust-01.webp" alt="塔羅牌「魔術師」角色插畫" width="800" height="1372">
+          <div class="work-card__media media media--tall">
+            <img src="img/grad-illust-01.webp" alt="塔羅牌「魔術師」角色插畫" width="800" height="1372">
           </div>
-          <div class="work-card__body">
-            <h3 class="work-card__title">I 魔術師</h3>
-            <ul class="tag-list">
-              <li class="tag">畢業專案</li>
-              <li class="tag">插畫</li>
-            </ul>
-            <p class="work-card__desc">《Lustrous Arcana》大阿爾克那角色插畫。</p>
-          </div>
+          <h2 class="work-card__title display">魔術師</h2>
+          <p class="work-card__meta small soft"><span>I</span><span>畢業專案</span><span>插畫</span></p>
         </article>
         <article class="work-card" data-category="grad">
-          <div class="work-card__media">
-            <img class="is-tall" src="img/grad-illust-02.webp" alt="塔羅牌「女祭司」角色插畫" width="800" height="1372">
+          <div class="work-card__media media media--tall">
+            <img src="img/grad-illust-02.webp" alt="塔羅牌「女祭司」角色插畫" width="800" height="1372">
           </div>
-          <div class="work-card__body">
-            <h3 class="work-card__title">II 女祭司</h3>
-            <ul class="tag-list">
-              <li class="tag">畢業專案</li>
-              <li class="tag">插畫</li>
-            </ul>
-            <p class="work-card__desc">《Lustrous Arcana》大阿爾克那角色插畫。</p>
-          </div>
+          <h2 class="work-card__title display">女祭司</h2>
+          <p class="work-card__meta small soft"><span>II</span><span>畢業專案</span><span>插畫</span></p>
         </article>
         <article class="work-card" data-category="grad">
-          <div class="work-card__media">
-            <img class="is-tall" src="img/grad-illust-03.webp" alt="塔羅牌「皇后」角色插畫" width="800" height="1372" loading="lazy">
+          <div class="work-card__media media media--tall">
+            <img src="img/grad-illust-03.webp" alt="塔羅牌「皇后」角色插畫" width="800" height="1372" loading="lazy">
           </div>
-          <div class="work-card__body">
-            <h3 class="work-card__title">III 皇后</h3>
-            <ul class="tag-list">
-              <li class="tag">畢業專案</li>
-              <li class="tag">插畫</li>
-            </ul>
-            <p class="work-card__desc">《Lustrous Arcana》大阿爾克那角色插畫。</p>
-          </div>
+          <h2 class="work-card__title display">皇后</h2>
+          <p class="work-card__meta small soft"><span>III</span><span>畢業專案</span><span>插畫</span></p>
         </article>
         <article class="work-card" data-category="grad">
-          <div class="work-card__media">
-            <img class="is-tall" src="img/grad-illust-04.webp" alt="塔羅牌「皇帝」角色插畫" width="800" height="1372" loading="lazy">
+          <div class="work-card__media media media--tall">
+            <img src="img/grad-illust-04.webp" alt="塔羅牌「皇帝」角色插畫" width="800" height="1372" loading="lazy">
           </div>
-          <div class="work-card__body">
-            <h3 class="work-card__title">IV 皇帝</h3>
-            <ul class="tag-list">
-              <li class="tag">畢業專案</li>
-              <li class="tag">插畫</li>
-            </ul>
-            <p class="work-card__desc">《Lustrous Arcana》大阿爾克那角色插畫。</p>
-          </div>
+          <h2 class="work-card__title display">皇帝</h2>
+          <p class="work-card__meta small soft"><span>IV</span><span>畢業專案</span><span>插畫</span></p>
         </article>
         <article class="work-card" data-category="grad">
-          <div class="work-card__media">
-            <img class="is-tall" src="img/grad-illust-05.webp" alt="塔羅牌「教皇」角色插畫" width="800" height="1372" loading="lazy">
+          <div class="work-card__media media media--tall">
+            <img src="img/grad-illust-05.webp" alt="塔羅牌「教皇」角色插畫" width="800" height="1372" loading="lazy">
           </div>
-          <div class="work-card__body">
-            <h3 class="work-card__title">V 教皇</h3>
-            <ul class="tag-list">
-              <li class="tag">畢業專案</li>
-              <li class="tag">插畫</li>
-            </ul>
-            <p class="work-card__desc">《Lustrous Arcana》大阿爾克那角色插畫。</p>
-          </div>
+          <h2 class="work-card__title display">教皇</h2>
+          <p class="work-card__meta small soft"><span>V</span><span>畢業專案</span><span>插畫</span></p>
         </article>
         <article class="work-card" data-category="grad">
-          <div class="work-card__media">
-            <video class="is-tall" muted loop playsinline preload="none" poster="img/grad-illust-06.webp" width="720" height="1234" aria-label="塔羅牌「戀人」動畫" data-autoplay>
-              <source src="img/video/grad-anim-06.mp4" type="video/mp4">
-            </video>
+          <div class="work-card__media media media--tall">
+            <video muted loop playsinline preload="none" poster="img/grad-illust-06.webp" width="720" height="1234" aria-label="塔羅牌「戀人」動畫" data-autoplay><source src="img/video/grad-anim-06.mp4" type="video/mp4"></video>
           </div>
-          <div class="work-card__body">
-            <h3 class="work-card__title">VI 戀人</h3>
-            <ul class="tag-list">
-              <li class="tag">畢業專案</li>
-              <li class="tag">插畫</li>
-              <li class="tag">動畫</li>
-            </ul>
-            <p class="work-card__desc">《Lustrous Arcana》大阿爾克那角色插畫與動畫。</p>
-          </div>
+          <h2 class="work-card__title display">戀人</h2>
+          <p class="work-card__meta small soft"><span>VI</span><span>畢業專案</span><span>插畫</span><span>動畫</span></p>
         </article>
         <article class="work-card" data-category="grad">
-          <div class="work-card__media">
-            <img class="is-tall" src="img/grad-illust-07.webp" alt="塔羅牌「戰車」角色插畫" width="800" height="1372" loading="lazy">
+          <div class="work-card__media media media--tall">
+            <img src="img/grad-illust-07.webp" alt="塔羅牌「戰車」角色插畫" width="800" height="1372" loading="lazy">
           </div>
-          <div class="work-card__body">
-            <h3 class="work-card__title">VII 戰車</h3>
-            <ul class="tag-list">
-              <li class="tag">畢業專案</li>
-              <li class="tag">插畫</li>
-            </ul>
-            <p class="work-card__desc">《Lustrous Arcana》大阿爾克那角色插畫。</p>
-          </div>
+          <h2 class="work-card__title display">戰車</h2>
+          <p class="work-card__meta small soft"><span>VII</span><span>畢業專案</span><span>插畫</span></p>
         </article>
         <article class="work-card" data-category="grad">
-          <div class="work-card__media">
-            <img class="is-tall" src="img/grad-illust-08.webp" alt="塔羅牌「力量」角色插畫" width="800" height="1372" loading="lazy">
+          <div class="work-card__media media media--tall">
+            <img src="img/grad-illust-08.webp" alt="塔羅牌「力量」角色插畫" width="800" height="1372" loading="lazy">
           </div>
-          <div class="work-card__body">
-            <h3 class="work-card__title">VIII 力量</h3>
-            <ul class="tag-list">
-              <li class="tag">畢業專案</li>
-              <li class="tag">插畫</li>
-            </ul>
-            <p class="work-card__desc">《Lustrous Arcana》大阿爾克那角色插畫。</p>
-          </div>
+          <h2 class="work-card__title display">力量</h2>
+          <p class="work-card__meta small soft"><span>VIII</span><span>畢業專案</span><span>插畫</span></p>
         </article>
         <article class="work-card" data-category="grad">
-          <div class="work-card__media">
-            <img class="is-tall" src="img/grad-illust-09.webp" alt="塔羅牌「隱者」角色插畫" width="800" height="1372" loading="lazy">
+          <div class="work-card__media media media--tall">
+            <img src="img/grad-illust-09.webp" alt="塔羅牌「隱者」角色插畫" width="800" height="1372" loading="lazy">
           </div>
-          <div class="work-card__body">
-            <h3 class="work-card__title">IX 隱者</h3>
-            <ul class="tag-list">
-              <li class="tag">畢業專案</li>
-              <li class="tag">插畫</li>
-            </ul>
-            <p class="work-card__desc">《Lustrous Arcana》大阿爾克那角色插畫。</p>
-          </div>
+          <h2 class="work-card__title display">隱者</h2>
+          <p class="work-card__meta small soft"><span>IX</span><span>畢業專案</span><span>插畫</span></p>
         </article>
         <article class="work-card" data-category="grad">
-          <div class="work-card__media">
-            <img class="is-tall" src="img/grad-illust-10.webp" alt="塔羅牌「命運之輪」角色插畫" width="800" height="1372" loading="lazy">
+          <div class="work-card__media media media--tall">
+            <img src="img/grad-illust-10.webp" alt="塔羅牌「命運之輪」角色插畫" width="800" height="1372" loading="lazy">
           </div>
-          <div class="work-card__body">
-            <h3 class="work-card__title">X 命運之輪</h3>
-            <ul class="tag-list">
-              <li class="tag">畢業專案</li>
-              <li class="tag">插畫</li>
-            </ul>
-            <p class="work-card__desc">《Lustrous Arcana》大阿爾克那角色插畫。</p>
-          </div>
+          <h2 class="work-card__title display">命運之輪</h2>
+          <p class="work-card__meta small soft"><span>X</span><span>畢業專案</span><span>插畫</span></p>
         </article>
         <article class="work-card" data-category="grad">
-          <div class="work-card__media">
-            <img class="is-tall" src="img/grad-illust-11.webp" alt="塔羅牌「正義」角色插畫" width="800" height="1372" loading="lazy">
+          <div class="work-card__media media media--tall">
+            <img src="img/grad-illust-11.webp" alt="塔羅牌「正義」角色插畫" width="800" height="1372" loading="lazy">
           </div>
-          <div class="work-card__body">
-            <h3 class="work-card__title">XI 正義</h3>
-            <ul class="tag-list">
-              <li class="tag">畢業專案</li>
-              <li class="tag">插畫</li>
-            </ul>
-            <p class="work-card__desc">《Lustrous Arcana》大阿爾克那角色插畫。</p>
-          </div>
+          <h2 class="work-card__title display">正義</h2>
+          <p class="work-card__meta small soft"><span>XI</span><span>畢業專案</span><span>插畫</span></p>
         </article>
         <article class="work-card" data-category="grad">
-          <div class="work-card__media">
-            <img class="is-tall" src="img/grad-illust-15.webp" alt="塔羅牌「惡魔」角色插畫" width="800" height="1372" loading="lazy">
+          <div class="work-card__media media media--tall">
+            <img src="img/grad-illust-15.webp" alt="塔羅牌「惡魔」角色插畫" width="800" height="1372" loading="lazy">
           </div>
-          <div class="work-card__body">
-            <h3 class="work-card__title">XV 惡魔</h3>
-            <ul class="tag-list">
-              <li class="tag">畢業專案</li>
-              <li class="tag">插畫</li>
-            </ul>
-            <p class="work-card__desc">《Lustrous Arcana》大阿爾克那角色插畫。</p>
-          </div>
+          <h2 class="work-card__title display">惡魔</h2>
+          <p class="work-card__meta small soft"><span>XV</span><span>畢業專案</span><span>插畫</span></p>
         </article>
         <article class="work-card" data-category="grad">
-          <div class="work-card__media">
-            <img class="is-tall" src="img/grad-illust-21.webp" alt="塔羅牌「世界」角色插畫" width="800" height="1372" loading="lazy">
+          <div class="work-card__media media media--tall">
+            <img src="img/grad-illust-21.webp" alt="塔羅牌「世界」角色插畫" width="800" height="1372" loading="lazy">
           </div>
-          <div class="work-card__body">
-            <h3 class="work-card__title">XXI 世界</h3>
-            <ul class="tag-list">
-              <li class="tag">畢業專案</li>
-              <li class="tag">插畫</li>
-            </ul>
-            <p class="work-card__desc">《Lustrous Arcana》大阿爾克那角色插畫。</p>
-          </div>
+          <h2 class="work-card__title display">世界</h2>
+          <p class="work-card__meta small soft"><span>XXI</span><span>畢業專案</span><span>插畫</span></p>
         </article>
         <article class="work-card" data-category="grad">
-          <div class="work-card__media">
-            <div class="gallery gallery--tall" tabindex="0" role="region" aria-label="《浮光秘儀》網站畫面，可左右滑動">
-              <img class="is-contain" src="img/grad-web-04.webp" alt="《浮光秘儀》網站畫面 1／5" width="660" height="1004" loading="lazy">
-              <img class="is-contain" src="img/grad-web-05.webp" alt="《浮光秘儀》網站畫面 2／5" width="644" height="1139" loading="lazy">
-              <img class="is-contain" src="img/grad-web-01.webp" alt="《浮光秘儀》網站畫面 3／5" width="1600" height="1018" loading="lazy">
-              <img class="is-contain" src="img/grad-web-02.webp" alt="《浮光秘儀》網站畫面 4／5" width="1600" height="1091" loading="lazy">
-              <img class="is-contain" src="img/grad-web-03.webp" alt="《浮光秘儀》網站畫面 5／5" width="1600" height="900" loading="lazy">
+          <div class="work-card__media media media--gallery">
+            <div class="gallery" tabindex="0" role="region" aria-label="《浮光秘儀》網站畫面，可左右滑動">
+              <img src="img/grad-web-04.webp" alt="《浮光秘儀》網站畫面 1／5" width="660" height="1004" loading="lazy">
+              <img src="img/grad-web-05.webp" alt="《浮光秘儀》網站畫面 2／5" width="644" height="1139" loading="lazy">
+              <img src="img/grad-web-01.webp" alt="《浮光秘儀》網站畫面 3／5" width="1600" height="1018" loading="lazy">
+              <img src="img/grad-web-02.webp" alt="《浮光秘儀》網站畫面 4／5" width="1600" height="1091" loading="lazy">
+              <img src="img/grad-web-03.webp" alt="《浮光秘儀》網站畫面 5／5" width="1600" height="900" loading="lazy">
             </div>
           </div>
-          <div class="work-card__body">
-            <h3 class="work-card__title">《浮光秘儀》網站 UI/UX</h3>
-            <ul class="tag-list">
-              <li class="tag tag--wip">In Progress</li>
-              <li class="tag">畢業專案</li>
-              <li class="tag">HTML5・CSS3・JS</li>
-            </ul>
-            <p class="work-card__desc">《Lustrous Arcana》互動塔羅網站：抽牌、牌義與牌陣解析。左右滑動可看其他畫面。</p>
-          </div>
+          <h2 class="work-card__title display">浮光秘儀網站</h2>
+          <p class="work-card__meta small soft"><span class="status"><span class="dot" aria-hidden="true"></span>製作中</span><span>UI/UX</span><span>左右滑動看 5 張</span></p>
         </article>
         <article class="work-card" data-category="blender">
-          <div class="work-card__media">
-            <video class="is-tall" muted loop playsinline preload="none" poster="img/blender-card-poster.webp" width="720" height="1320" aria-label="卡牌展示動畫" data-autoplay>
-              <source src="img/video/blender-card.mp4" type="video/mp4">
-            </video>
+          <div class="work-card__media media media--tall">
+            <video muted loop playsinline preload="none" poster="img/blender-card-poster.webp" width="720" height="1320" aria-label="Blender 卡牌展示動畫" data-autoplay><source src="img/video/blender-card.mp4" type="video/mp4"></video>
           </div>
-          <div class="work-card__body">
-            <h3 class="work-card__title">卡牌展示動畫</h3>
-            <ul class="tag-list">
-              <li class="tag">Blender</li>
-            </ul>
-            <p class="work-card__desc">Blender 建模與算圖的卡牌 mockup 展示動畫。</p>
-          </div>
+          <h2 class="work-card__title display">卡牌展示動畫</h2>
+          <p class="work-card__meta small soft"><span>Blender</span><span>建模、算圖</span></p>
         </article>
         <article class="work-card" data-category="maya">
-          <div class="work-card__media">
-            <img src="img/maya-a-01.webp" alt="Coffee Shop 3D 建模作品" width="1600" height="900" loading="lazy">
+          <div class="work-card__media media media--crop">
+            <img src="img/maya-a-01.webp" alt="Coffee Shop：Maya 咖啡店空間建模" width="1600" height="900" loading="lazy">
           </div>
-          <div class="work-card__body">
-            <h3 class="work-card__title">Coffee Shop</h3>
-            <ul class="tag-list">
-              <li class="tag">Maya</li>
-            </ul>
-            <p class="work-card__desc">Maya 建模作品：咖啡店空間。</p>
-          </div>
+          <h2 class="work-card__title display">Coffee Shop</h2>
+          <p class="work-card__meta small soft"><span>Maya</span><span>空間建模</span></p>
         </article>
         <article class="work-card" data-category="maya">
-          <div class="work-card__media">
-            <img src="img/maya-b-01.webp" alt="房間 3D 建模作品" width="1600" height="900" loading="lazy">
+          <div class="work-card__media media media--crop">
+            <img src="img/maya-b-01.webp" alt="Maya 房間空間建模" width="1600" height="900" loading="lazy">
           </div>
-          <div class="work-card__body">
-            <h3 class="work-card__title">房間建模創作</h3>
-            <ul class="tag-list">
-              <li class="tag">Maya</li>
-            </ul>
-            <p class="work-card__desc">Maya 建模作品：房間空間。</p>
-          </div>
+          <h2 class="work-card__title display">房間建模創作</h2>
+          <p class="work-card__meta small soft"><span>Maya</span><span>空間建模</span></p>
         </article>
         <article class="work-card" data-category="zbrush">
-          <div class="work-card__media">
+          <div class="work-card__media media media--crop">
             <img src="img/zbrush-01.webp" alt="ZBrush 面具雕刻作品" width="1600" height="966" loading="lazy">
           </div>
-          <div class="work-card__body">
-            <h3 class="work-card__title">面具雕刻</h3>
-            <ul class="tag-list">
-              <li class="tag">ZBrush</li>
-            </ul>
-            <p class="work-card__desc">ZBrush 面具雕刻作品。</p>
-          </div>
+          <h2 class="work-card__title display">面具雕刻</h2>
+          <p class="work-card__meta small soft"><span>ZBrush</span><span>數位雕刻</span></p>
         </article>
         <article class="work-card" data-category="ae">
-          <div class="work-card__media">
-            <video class="is-contain" muted loop playsinline preload="none" poster="img/ae-poster-cover.webp" width="720" height="1000" aria-label="動態海報設計" data-autoplay>
-              <source src="img/video/ae-poster.mp4" type="video/mp4">
-            </video>
+          <div class="work-card__media media media--poster">
+            <video muted loop playsinline preload="none" poster="img/ae-poster-cover.webp" width="720" height="1000" aria-label="After Effects 動態海報設計" data-autoplay><source src="img/video/ae-poster.mp4" type="video/mp4"></video>
           </div>
-          <div class="work-card__body">
-            <h3 class="work-card__title">動態海報設計</h3>
-            <ul class="tag-list">
-              <li class="tag">After Effects</li>
-            </ul>
-            <p class="work-card__desc">After Effects 動態海報製作。</p>
-          </div>
+          <h2 class="work-card__title display">動態海報設計</h2>
+          <p class="work-card__meta small soft"><span>After Effects</span><span>動態設計</span></p>
         </article>
         <article class="work-card" data-category="grad">
-          <div class="work-card__media">
-            <img class="is-tall" src="img/grad-illust-12.webp" alt="塔羅牌「吊人」角色插畫草稿" width="800" height="1372" loading="lazy">
+          <div class="work-card__media media media--tall">
+            <img src="img/grad-illust-12.webp" alt="塔羅牌「吊人」角色插畫草稿" width="800" height="1372" loading="lazy">
           </div>
-          <div class="work-card__body">
-            <h3 class="work-card__title">XII 吊人</h3>
-            <ul class="tag-list">
-              <li class="tag tag--wip">草稿</li>
-              <li class="tag">畢業專案</li>
-              <li class="tag">插畫</li>
-            </ul>
-            <p class="work-card__desc">《Lustrous Arcana》大阿爾克那角色插畫，目前為草稿。</p>
-          </div>
+          <h2 class="work-card__title display">吊人</h2>
+          <p class="work-card__meta small soft"><span class="status"><span class="dot" aria-hidden="true"></span>草稿</span><span>XII</span><span>畢業專案</span><span>插畫</span></p>
         </article>
         <article class="work-card" data-category="grad">
-          <div class="work-card__media">
-            <img class="is-tall" src="img/grad-illust-13.webp" alt="塔羅牌「死神」角色插畫草稿" width="800" height="1372" loading="lazy">
+          <div class="work-card__media media media--tall">
+            <img src="img/grad-illust-13.webp" alt="塔羅牌「死神」角色插畫草稿" width="800" height="1372" loading="lazy">
           </div>
-          <div class="work-card__body">
-            <h3 class="work-card__title">XIII 死神</h3>
-            <ul class="tag-list">
-              <li class="tag tag--wip">草稿</li>
-              <li class="tag">畢業專案</li>
-              <li class="tag">插畫</li>
-            </ul>
-            <p class="work-card__desc">《Lustrous Arcana》大阿爾克那角色插畫，目前為草稿。</p>
-          </div>
+          <h2 class="work-card__title display">死神</h2>
+          <p class="work-card__meta small soft"><span class="status"><span class="dot" aria-hidden="true"></span>草稿</span><span>XIII</span><span>畢業專案</span><span>插畫</span></p>
         </article>
         <article class="work-card" data-category="grad">
-          <div class="work-card__media">
-            <img class="is-tall" src="img/grad-illust-14.webp" alt="塔羅牌「節制」角色插畫草稿" width="800" height="1372" loading="lazy">
+          <div class="work-card__media media media--tall">
+            <img src="img/grad-illust-14.webp" alt="塔羅牌「節制」角色插畫草稿" width="800" height="1372" loading="lazy">
           </div>
-          <div class="work-card__body">
-            <h3 class="work-card__title">XIV 節制</h3>
-            <ul class="tag-list">
-              <li class="tag tag--wip">草稿</li>
-              <li class="tag">畢業專案</li>
-              <li class="tag">插畫</li>
-            </ul>
-            <p class="work-card__desc">《Lustrous Arcana》大阿爾克那角色插畫，目前為草稿。</p>
-          </div>
+          <h2 class="work-card__title display">節制</h2>
+          <p class="work-card__meta small soft"><span class="status"><span class="dot" aria-hidden="true"></span>草稿</span><span>XIV</span><span>畢業專案</span><span>插畫</span></p>
         </article>
         <article class="work-card" data-category="grad">
-          <div class="work-card__media">
-            <img class="is-tall" src="img/grad-illust-16.webp" alt="塔羅牌「高塔」角色插畫草稿" width="800" height="1372" loading="lazy">
+          <div class="work-card__media media media--tall">
+            <img src="img/grad-illust-16.webp" alt="塔羅牌「高塔」角色插畫草稿" width="800" height="1372" loading="lazy">
           </div>
-          <div class="work-card__body">
-            <h3 class="work-card__title">XVI 高塔</h3>
-            <ul class="tag-list">
-              <li class="tag tag--wip">草稿</li>
-              <li class="tag">畢業專案</li>
-              <li class="tag">插畫</li>
-            </ul>
-            <p class="work-card__desc">《Lustrous Arcana》大阿爾克那角色插畫，目前為草稿。</p>
-          </div>
+          <h2 class="work-card__title display">高塔</h2>
+          <p class="work-card__meta small soft"><span class="status"><span class="dot" aria-hidden="true"></span>草稿</span><span>XVI</span><span>畢業專案</span><span>插畫</span></p>
         </article>
         <article class="work-card" data-category="grad">
-          <div class="work-card__media">
-            <img class="is-tall" src="img/grad-illust-17.webp" alt="塔羅牌「星星」角色插畫草稿" width="800" height="1372" loading="lazy">
+          <div class="work-card__media media media--tall">
+            <img src="img/grad-illust-17.webp" alt="塔羅牌「星星」角色插畫草稿" width="800" height="1372" loading="lazy">
           </div>
-          <div class="work-card__body">
-            <h3 class="work-card__title">XVII 星星</h3>
-            <ul class="tag-list">
-              <li class="tag tag--wip">草稿</li>
-              <li class="tag">畢業專案</li>
-              <li class="tag">插畫</li>
-            </ul>
-            <p class="work-card__desc">《Lustrous Arcana》大阿爾克那角色插畫，目前為草稿。</p>
-          </div>
+          <h2 class="work-card__title display">星星</h2>
+          <p class="work-card__meta small soft"><span class="status"><span class="dot" aria-hidden="true"></span>草稿</span><span>XVII</span><span>畢業專案</span><span>插畫</span></p>
         </article>
         <article class="work-card" data-category="grad">
-          <div class="work-card__media">
-            <img class="is-tall" src="img/grad-illust-18.webp" alt="塔羅牌「月亮」角色插畫草稿" width="800" height="1372" loading="lazy">
+          <div class="work-card__media media media--tall">
+            <img src="img/grad-illust-18.webp" alt="塔羅牌「月亮」角色插畫草稿" width="800" height="1372" loading="lazy">
           </div>
-          <div class="work-card__body">
-            <h3 class="work-card__title">XVIII 月亮</h3>
-            <ul class="tag-list">
-              <li class="tag tag--wip">草稿</li>
-              <li class="tag">畢業專案</li>
-              <li class="tag">插畫</li>
-            </ul>
-            <p class="work-card__desc">《Lustrous Arcana》大阿爾克那角色插畫，目前為草稿。</p>
-          </div>
+          <h2 class="work-card__title display">月亮</h2>
+          <p class="work-card__meta small soft"><span class="status"><span class="dot" aria-hidden="true"></span>草稿</span><span>XVIII</span><span>畢業專案</span><span>插畫</span></p>
         </article>
         <article class="work-card" data-category="grad">
-          <div class="work-card__media">
-            <img class="is-tall" src="img/grad-illust-19.webp" alt="塔羅牌「太陽」角色插畫草稿" width="800" height="1372" loading="lazy">
+          <div class="work-card__media media media--tall">
+            <img src="img/grad-illust-19.webp" alt="塔羅牌「太陽」角色插畫草稿" width="800" height="1372" loading="lazy">
           </div>
-          <div class="work-card__body">
-            <h3 class="work-card__title">XIX 太陽</h3>
-            <ul class="tag-list">
-              <li class="tag tag--wip">草稿</li>
-              <li class="tag">畢業專案</li>
-              <li class="tag">插畫</li>
-            </ul>
-            <p class="work-card__desc">《Lustrous Arcana》大阿爾克那角色插畫，目前為草稿。</p>
-          </div>
+          <h2 class="work-card__title display">太陽</h2>
+          <p class="work-card__meta small soft"><span class="status"><span class="dot" aria-hidden="true"></span>草稿</span><span>XIX</span><span>畢業專案</span><span>插畫</span></p>
         </article>
         <article class="work-card" data-category="grad">
-          <div class="work-card__media">
-            <img class="is-tall" src="img/grad-illust-20.webp" alt="塔羅牌「審判」角色插畫草稿" width="800" height="1372" loading="lazy">
+          <div class="work-card__media media media--tall">
+            <img src="img/grad-illust-20.webp" alt="塔羅牌「審判」角色插畫草稿" width="800" height="1372" loading="lazy">
           </div>
-          <div class="work-card__body">
-            <h3 class="work-card__title">XX 審判</h3>
-            <ul class="tag-list">
-              <li class="tag tag--wip">草稿</li>
-              <li class="tag">畢業專案</li>
-              <li class="tag">插畫</li>
-            </ul>
-            <p class="work-card__desc">《Lustrous Arcana》大阿爾克那角色插畫，目前為草稿。</p>
-          </div>
+          <h2 class="work-card__title display">審判</h2>
+          <p class="work-card__meta small soft"><span class="status"><span class="dot" aria-hidden="true"></span>草稿</span><span>XX</span><span>畢業專案</span><span>插畫</span></p>
         </article>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container">
+    <div class="wrap site-footer__row">
       <p>&copy; 2026 張芝翎</p>
-      <ul class="social-list">
-        <li><a href="https://www.instagram.com/kaykaiyi.draws/" target="_blank" rel="noopener"><img src="img/icon-instagram.svg" alt="Instagram" width="24" height="24"></a></li>
-        <li><a href="https://github.com/kay22zlll" target="_blank" rel="noopener"><img src="img/icon-github.svg" alt="GitHub" width="24" height="24"></a></li>
+      <ul class="site-footer__links">
+        <li><a class="text-link" href="https://www.instagram.com/kaykaiyi.draws/" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a class="text-link" href="https://github.com/kay22zlll" target="_blank" rel="noopener">GitHub</a></li>
       </ul>
     </div>
   </footer>
