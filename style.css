@@ -428,7 +428,12 @@ ol {
   background-color: var(--color-border);
 }
 
-/* 直式作品（塔羅插畫、直式影片）：完整顯示，兩側留白 */
+/* 塔羅插畫：依原圖直式比例完整顯示 */
+.work-card__media .is-tall {
+  aspect-ratio: 800 / 1372;
+}
+
+/* 直式影片等其他比例：完整顯示，兩側留白 */
 .work-card__media .is-contain {
   object-fit: contain;
   background-color: var(--color-bg);
@@ -612,6 +617,12 @@ ol {
 .gallery img {
   flex: 0 0 100%;
   scroll-snap-align: start;
+}
+
+/* 直式圖庫（網站截圖）：深藍底色呼應《浮光秘儀》網站 */
+.work-card__media .gallery--tall .is-contain {
+  aspect-ratio: 800 / 1372;
+  background-color: #16152E;
 }
 
 .gallery-hint {
